@@ -30,7 +30,8 @@ gem "stimulus-rails"
 gem "lexxy", "~> 0.9.24"
 
 # Media handling
-gem "image_processing", ">= 1.2"
+gem "image_processing", ">= 2.0.3"
+gem "ruby-vips"
 
 # Telemetry
 gem "sentry-ruby"

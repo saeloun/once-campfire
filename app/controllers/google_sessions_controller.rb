@@ -33,7 +33,7 @@ class GoogleSessionsController < ApplicationController
     return reject_login unless identity.is_a?(Hash) && identity["verified"] == true && identity["email"].is_a?(String)
 
     email = identity["email"].strip.downcase
-    return reject_login unless email.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/) && email.length <= 255
+    return reject_login unless email.length <= 255 && email.match?(/\A[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+\z/)
 
     user = User.where("lower(email_address) = ?", email).first
     if user
